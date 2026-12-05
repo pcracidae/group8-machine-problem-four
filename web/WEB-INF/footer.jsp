@@ -5,5 +5,9 @@
 --%>
 
 <footer>
+<<<<<<< Updated upstream
     <p>${mp} <span>${date}</span></p>
+=======
+    <p><span>${mp}</span> ${date}</p>
+>>>>>>> Stashed changes
 </footer>
