@@ -4,11 +4,7 @@
     Author     : LORENZO BARROS
 --%>
 
-<<<<<<< Updated upstream
-<header>${pageheader}</header>
-=======
 <header>
     
     ${pageheader}
 </header>
->>>>>>> Stashed changes
