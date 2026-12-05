@@ -9,7 +9,7 @@
                
             }
             else if("student".equals(role)){
-                response.sendRedirect(request.getContextPath() + "/student/welcome.jsp");
+                response.sendError(403);
                 return;
             }else{
                 response.sendRedirect(request.getContextPath() + "/index.jsp");

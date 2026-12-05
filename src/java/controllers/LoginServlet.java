@@ -6,7 +6,7 @@
 package controllers;
 
 import java.io.IOException;
-import javax.servlet.RequestDispatcher;
+import java.io.PrintWriter;
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
@@ -19,11 +19,11 @@ import javax.servlet.http.HttpSession;
  */
 public class LoginServlet extends HttpServlet {
 
+    public static int visitorCount = 0;
+
     /**
-     * Handles the login form. Valid credentials are read from the servlet's
-     * init-params in web.xml (ServletConfig). On success the user's role is
-     * stored in the HttpSession; on failure an error message is forwarded to
-     * /WEB-INF/error.jsp.
+     * Processes requests for both HTTP <code>GET</code> and <code>POST</code>
+     * methods.
      *
      * @param request servlet request
      * @param response servlet response
@@ -33,74 +33,51 @@ public class LoginServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-
-        // gets the username and password
+//        response.setContentType("text/html;charset=UTF-8");
+//        PrintWriter out=response.getWriter();
+        
+     
+        
         String username = request.getParameter("username");
         String password = request.getParameter("password");
-
-        // reads the configured credentials from web.xml
-        String studentUsername = getServletConfig().getInitParameter("studentUsername");
-        String studentPassword = getServletConfig().getInitParameter("studentPassword");
-
-        String teacherUsername = getServletConfig().getInitParameter("teacherUsername");
-        String teacherPassword = getServletConfig().getInitParameter("teacherPassword");
-
+        
         //check if empty
         boolean noUser = (username == null || username.trim().isEmpty());
         boolean noPass = (password == null || password.trim().isEmpty());
-
-        String errorMessage = null;
-        String role = null;
-
-        //check conditions
-        if (noUser && noPass) {
-            errorMessage = "Username and password are both required.";
+        
+        String studentUsername = getServletConfig().getInitParameter("studentUsername");
+        String studentPassword = getServletConfig().getInitParameter("studentPassword");
+        
+        String teacherUsername = getServletConfig().getInitParameter("teacherUsername");
+        String teacherPassword = getServletConfig().getInitParameter("teacherPassword");
+        
+        if(noUser || noPass){
+            request.setAttribute("errorMessage", "Username and password are required.");
+            request.getRequestDispatcher("/WEB-INF/error.jsp").forward(request, response);
         }
-        else if (noUser) {
-            errorMessage = "Username is required.";
-        }
-        else if (noPass) {
-            errorMessage = "Password is required.";
-        }
-        else {
-            username = username.trim();
-
-            if (username.equals(studentUsername)) {
-                if (password.equals(studentPassword)) {
-                    role = "student";
-                } else {
-                    errorMessage = "Incorrect password.";
-                }
-            }
-            else if (username.equals(teacherUsername)) {
-                if (password.equals(teacherPassword)) {
-                    role = "teacher";
-                } else {
-                    errorMessage = "Incorrect password.";
-                }
-            }
-            else {
-                errorMessage = "Incorrect username.";
-            }
-        }
-
-        //check if this is an error, else go to the welcome page of the role
-        if (errorMessage != null) {
-            request.setAttribute("errorMessage", errorMessage);
-            RequestDispatcher rd = request.getRequestDispatcher("/WEB-INF/error.jsp");
-            rd.forward(request, response);
-        } else {
+        else if(username.equals(studentUsername) && password.equals(studentPassword)){
             HttpSession session = request.getSession();
             session.setAttribute("username", username);
-            session.setAttribute("role", role);
-            response.sendRedirect(request.getContextPath() + "/" + role + "/welcome.jsp");
+            session.setAttribute("role", "student");
+            response.sendRedirect(request.getContextPath() + "/student/welcome.jsp");
         }
+        else if(username.equals(teacherUsername) && password.equals(teacherPassword)){
+            HttpSession session = request.getSession();
+            session.setAttribute("username", username);
+            session.setAttribute("role", "teacher");
+            response.sendRedirect(request.getContextPath() + "/teacher/welcome.jsp");
+        }
+        else{
+            request.setAttribute("errorMessage", "Incorrect username or password.");
+            request.getRequestDispatcher("/WEB-INF/error.jsp").forward(request, response);
+        }
+        
     }
 
     /**
      * Returns a short description of the servlet.
      *
-     * @return a String containing servlet description
+        * @return a String containing servlet description
      */
     @Override
     public String getServletInfo() {
