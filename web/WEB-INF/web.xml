@@ -20,6 +20,14 @@
             <param-name>teacherPassword</param-name>
             <param-value>teacher123</param-value>
         </init-param>
+        <init-param>
+            <param-name>studentName</param-name>
+            <param-value>StudentTestName</param-value>
+        </init-param>
+        <init-param>
+            <param-name>teacherName</param-name>
+            <param-value>TeacherTestName</param-value>
+        </init-param>
     </servlet>
     
     <servlet>
@@ -49,8 +57,7 @@
     
     <welcome-file-list>
         <welcome-file>index.jsp</welcome-file>
-        <welcome-file>student/welcome.jsp</welcome-file>
-        <welcome-file>teacher/welcome.jsp</welcome-file>
+        <welcome-file>welcome.jsp</welcome-file>
     </welcome-file-list>
 
     <error-page>

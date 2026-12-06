@@ -1,37 +1,172 @@
-/*
-To change this license header, choose License Headers in Project Properties.
-To change this template file, choose Tools | Templates
-and open the template in the editor.
-*/
-/* 
-    Created on : 10 25, 26, 12:35:58 PM
-    Author     : LORENZO BARROS
-*/
+/* MP4 Group 8 base styles */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  --teal: #5ED8E4;
+  --blue: #0A4BA8;
+  --bar-gradient: linear-gradient(90deg, #5ED8E4, #0A4BA8);
+  --page-bg: #efefef;
+  --card-bg: #fcfcfc;
+  --footer-bg: #3a3a3a;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  height: 100vh;
+  font-family: 'Poppins', Arial, Helvetica, sans-serif;
+  margin: 0;
+  min-height: 100vh;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  background: linear-gradient(90deg, #a6a6a6, #fdfdfd);
+  color: #111;
+}
+
+/* ---------- Header ---------- */
+.topbar {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  color: #fff;
+  background: var(--bar-gradient);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+.bar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.page-title {
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.team {
+  font-size: 0.8rem;
+  text-align: center;
+}
+.user {
+  justify-self: end;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* Hamburger menu (no JavaScript) */
+.menu-toggle {
+  display: none;
+}
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px;
+  cursor: pointer;
+}
+.hamburger span {
+  width: 22px;
+  height: 3px;
+  background: #fff;
+  border-radius: 2px;
+}
+.menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  min-width: 180px;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 0 0 12px 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+.menu-toggle:checked ~ .menu {
+  display: flex;
+}
+.menu a,
+.menu button {
+  display: block;
+  width: 100%;
+  padding: 12px 18px;
+  color: var(--blue);
+  background: none;
+  border: none;
+  text-align: left;
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+}
+.menu a:hover,
+.menu button:hover {
+  background: #e8f4ff;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  margin-top: auto;
+  padding: 8px;
+  color: #fff;
+  background: var(--footer-bg);
+  border-top: 6px solid;
+  border-image: var(--bar-gradient) 1;
+  text-align: center;
+  font-size: 0.8rem;
+}
+footer p {
   margin: 0;
 }
-header{
-    position: fixed;
-    top: 0;
-    padding: 15px;
+
+/* ---------- Page layout ---------- */
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
 }
-footer{
-    position: fixed;
-    bottom: 0;
+.card {
+  width: 100%;
+  max-width: 1000px;
+  padding: 24px 32px;
+  background: var(--card-bg);
+  border-radius: 20px;
+}
+main form {
+  width: 100%;
+  max-width: 450px;
 }
 
 .container {
-  padding: 16px; 
+  padding: 24px 32px 32px;
+  margin: 0;
+  border-radius: 28px;
+  border: 2px solid #b0b0b0;
+  background: #f7f7f7;
+  width: 100%;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.container h2 {
+  margin: 24px 0 36px;
+  text-transform: uppercase;
+}
+
+/* ---------- Login form (existing) ---------- */
+.container {
+  padding: 16px;
   margin: 0;
   border-radius: 20px;
   border: 3px solid #f1f1f1;
-  width: 400px;
+  width: 100%;
+  max-width: 400px;
   overflow-wrap: break-word;
   word-break: break-word;
 }
@@ -49,7 +184,7 @@ input[type=text], input[type=password] {
   box-sizing: border-box;
 }
 
-.btn{
+.btn {
   color: white;
   padding: 14px 20px;
   margin: 8px 0;
@@ -57,20 +192,45 @@ input[type=text], input[type=password] {
   cursor: pointer;
   border-radius: 4px;
 }
-
-.btn:hover{
+.btn:hover {
   opacity: 0.8;
 }
+.login  { background-color: #00A1FF; width: 100%; }
+.submit { background-color: #32CD4C; }
+.reset  { background-color: #f4511e; }
 
-.login{
-  background-color: #00A1FF;
-  width: 100%;
+/* Animated arrow button */
+.arrow-btn span {
+  display: inline-block;
+  position: relative;
+  transition: 0.5s;
+}
+.arrow-btn span::after {
+  content: '\00bb';
+  position: absolute;
+  opacity: 0;
+  right: -20px;
+  transition: 0.5s;
+}
+.arrow-btn:hover span {
+  padding-right: 25px;
+}
+.arrow-btn:hover span::after {
+  opacity: 1;
+  right: 0;
 }
 
-.submit{
-  background-color: #32CD4C;
-}
-
-.reset{
-  background-color: #f4511e;
+/* ---------- Small screens ---------- */
+@media (max-width: 700px) {
+  .topbar {
+    grid-template-columns: 1fr auto;
+  }
+  .team {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    font-size: 0.7rem;
+  }
+  .card {
+    padding: 16px;
+  }
 }
