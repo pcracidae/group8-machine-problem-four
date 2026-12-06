@@ -5,5 +5,5 @@
 --%>
 
 <footer>
-    <p>${mp} <span>${date}</span></p>
+    <p><span>${mp}</span> ${date}</p>
 </footer>

@@ -4,4 +4,7 @@
     Author     : LORENZO BARROS
 --%>
 
-<header>${pageheader}</header>
+<header>
+    
+    ${pageheader}
+</header>
