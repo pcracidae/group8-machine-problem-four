@@ -4,7 +4,34 @@
     Author     : LORENZO BARROS
 --%>
 
-<header>
-    
-    ${pageheader}
+<%
+    String role = (String) session.getAttribute("role");
+    boolean loggedIn = (role != null);
+%>
+<header class="topbar">
+    <% if (loggedIn) { %>
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+    <% } %>
+
+    <div class="bar-left">
+        <% if (loggedIn) { %>
+        <label for="menu-toggle" class="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </label>
+        <% } %>
+        <strong class="page-title">${param.title}</strong>
+    </div>
+
+    <span class="team">${pageheader}</span>
+    <span class="user">
+        <% if (loggedIn) { %>
+        ${sessionScope.displayName}
+        <% } else { %>
+        Visitors: ${applicationScope.visitorCount}
+        <% } %>
+    </span>
+
+    <% if (loggedIn) { %>
+    <jsp:include page="/WEB-INF/nav.jsp"/>
+    <% }%>
 </header>

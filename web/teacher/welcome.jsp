@@ -1,31 +1,33 @@
 <!-- teacher welcome.jsp-->
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%
+    response.setHeader("Cache-Control", "no-store");
+
+    String role = (String) session.getAttribute("role");
+    if ("student".equals(role)) {
+        response.sendError(403);
+        return;
+    } else if (!"teacher".equals(role)) {
+        response.sendRedirect(request.getContextPath() + "/index.jsp");
+        return;
+    }
+%>
+<!DOCTYPE html>
 <html>
     <head>
-         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Welcome Teacher</title>
-        <% 
-            String role = (session!=null)? (String) session.getAttribute("role") : null;
-            if("teacher".equals(role)){
-               
-            }
-            else if("student".equals(role)){
-                response.sendError(403);
-                return;
-            }else{
-                response.sendRedirect(request.getContextPath() + "/index.jsp");
-            }
-        %>
+        <link rel="stylesheet" href="${pageContext.request.contextPath}/css/styles.css">
     </head>
     <body>
-        <%@ include file="/WEB-INF/header.jsp" %>
-        <form action="<%= request.getContextPath() %>/LogoutServlet" method="post">
-            <button type="submit">Logout</button>
-        </form>
+        <jsp:include page="/WEB-INF/header.jsp">
+            <jsp:param name="title" value="HOME"/>
+        </jsp:include>
         <main>
-            <div> 
-                <h1>Welcome Teacher <% session.getAttribute("username"); %></h1>
+            <div class="card">
+                <h1>Welcome Professor ${sessionScope.displayName}!</h1>
             </div>
         </main>
-        <%@ include file="/WEB-INF/footer.jsp" %>    
+        <%@ include file="/WEB-INF/footer.jsp" %>
     </body>
 </html>

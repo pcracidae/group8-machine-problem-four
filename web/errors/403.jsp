@@ -7,21 +7,19 @@
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/styles.css">
 </head>
 <body>
-    <!-- header-->
-    <%@ include file="/WEB-INF/header.jsp" %>
-    
+    <jsp:include page="/WEB-INF/header.jsp">
+        <jsp:param name="title" value="ERROR 403"/>
+    </jsp:include>
+
     <main>
-    <div class="container">
-    <h2>403 - Forbidden</h2>
-    
-    <hr>
-    
-    <p>You do not have permission to access this page.</p>
-    <a href="${pageContext.request.contextPath}/index.jsp">Back to login</a>
-    </div>
+        <div class="container">
+            <h2>403 - Forbidden</h2>
+            <hr>
+            <p>You do not have permission to access this page.</p>
+            <jsp:include page="/WEB-INF/backlink.jsp"/>
+        </div>
     </main>
-    
-    <!-- footer-->
+
     <%@ include file="/WEB-INF/footer.jsp" %>
 </body>
 </html>

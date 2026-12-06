@@ -5,41 +5,45 @@
 --%>
 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<%  
-    String role = (session!=null)? (String) session.getAttribute("role") : null;
-    if("student".equals(role)){
+<%
+    String role = (String) session.getAttribute("role");
+    if ("student".equals(role)) {
         response.sendRedirect(request.getContextPath() + "/student/welcome.jsp");
         return;
-    }
-    else if("teacher".equals(role)){
+    } else if ("teacher".equals(role)) {
         response.sendRedirect(request.getContextPath() + "/teacher/welcome.jsp");
         return;
     }
-    
+
+    synchronized (application) {
+        if (session.getAttribute("counted") == null) {
+            Integer count = (Integer) application.getAttribute("visitorCount");
+            if (count == null) {
+                count = 0;
+            }
+            application.setAttribute("visitorCount", count + 1);
+            session.setAttribute("counted", Boolean.TRUE);
+        }
+    }
 %>
 <!DOCTYPE html>
 <html>
     <head>
-         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Login</title>
         <link rel="stylesheet" href="${pageContext.request.contextPath}/css/styles.css">
     </head>
-    <body>
-        <%@ include file="/WEB-INF/header.jsp" %>
+    <body class="login-page">
+        <jsp:include page="/WEB-INF/header.jsp">
+            <jsp:param name="title" value="LOG IN"/>
+        </jsp:include>
         <main>
-            <div> <!-- the dark LOG IN header in Login Var. 2 from the mp4 css draft-->
-                <h2>LOG IN</h2>
-                <% controllers.LoginServlet.visitorCount++; %>
-                <p>Visitor Count:</p>
-                <span><%= controllers.LoginServlet.visitorCount %></span>
-            </div>
             <form action="LoginServlet" method="post">
                 <div class="container">
-               
-
+                    <h2>LOG IN TO CICSGRADES</h2>
                     <input type="text" name="username" placeholder="Username">
                     <input type="password" name="password" placeholder="Password">
-                    <button class="btn login" type="submit">Login</button>
+                    <button class="btn login arrow-btn" type="submit"><span>Login</span></button>
                 </div>
             </form>
         </main>
