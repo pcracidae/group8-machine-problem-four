@@ -5,5 +5,5 @@
 --%>
 
 <footer>
-    <p><span>${mp}</span> ${date}</p>
+    <p>${Identifier} - ${DateTime}</p>
 </footer>

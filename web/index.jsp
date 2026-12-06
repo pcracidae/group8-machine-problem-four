@@ -15,16 +15,7 @@
         return;
     }
 
-    synchronized (application) {
-        if (session.getAttribute("counted") == null) {
-            Integer count = (Integer) application.getAttribute("visitorCount");
-            if (count == null) {
-                count = 0;
-            }
-            application.setAttribute("visitorCount", count + 1);
-            session.setAttribute("counted", Boolean.TRUE);
-        }
-    }
+    controllers.LoginServlet.visitorCount++;
 %>
 <!DOCTYPE html>
 <html>

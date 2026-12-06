@@ -12,7 +12,6 @@
     <% if ("student".equals(role)) { %>
         <a href="<%= base %>/student/welcome.jsp">Home</a>
         <a href="<%= base %>/student/courses.jsp">Courses</a>
-        <a href="<%= base %>/student/grades.jsp">Grades</a>
     <% } else { %>
         <a href="<%= base %>/teacher/welcome.jsp">Home</a>
         <a href="<%= base %>/teacher/classes.jsp">Classes</a>
