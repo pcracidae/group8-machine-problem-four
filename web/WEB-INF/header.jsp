@@ -27,7 +27,7 @@
         <% if (loggedIn) { %>
         ${sessionScope.displayName}
         <% } else { %>
-        Visitors: <%= controllers.LoginServlet.visitorCount %>
+        Visitors: ${applicationScope.visitorCount}
         <% } %>
     </span>
 

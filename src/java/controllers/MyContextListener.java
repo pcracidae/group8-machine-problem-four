@@ -17,6 +17,7 @@ public class MyContextListener implements ServletContextListener {
         ServletContext ctx = sce.getServletContext();
         ctx.setAttribute("Identifier", "MP4");
         ctx.setAttribute("pageheader", "ICS2608 | 2CSA | BARROS, LORENZO ETHAN / BOLALIN, SEAN / CARO, ALDRIN / GONZALES, MARK JOSEPH");
+        ctx.setAttribute("visitorCount", 0);
 
         Enumeration<String> names = ctx.getInitParameterNames();
         while (names.hasMoreElements()) {
