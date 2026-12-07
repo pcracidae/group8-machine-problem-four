@@ -31,6 +31,9 @@
         <main>
             <div class="card">
                 <h1>Welcome Student ${sessionScope.displayName}!</h1>
+                <div class="tiles">
+                    <a class="tile tile-green" href="courses.jsp">View Courses</a>
+                </div>
             </div>
         </main>
         <%@ include file="/WEB-INF/footer.jsp" %>
