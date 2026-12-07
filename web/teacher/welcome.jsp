@@ -30,7 +30,10 @@
         </jsp:include>
         <main>
             <div class="card">
-                <h1>Welcome Professor ${sessionScope.displayName}!</h1>
+                <h1>Welcome Teacher ${sessionScope.displayName}!</h1>
+                <div class="tiles">
+                    <a class="tile tile-red" href="classes.jsp">View Assigned Classes</a>
+                </div>
             </div>
         </main>
         <%@ include file="/WEB-INF/footer.jsp" %>
