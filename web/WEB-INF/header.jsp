@@ -26,7 +26,7 @@
     <span class="user">
         <% if (loggedIn) { %>
         ${sessionScope.displayName}
-        <% } else { %>
+        <% } else if ("LOG IN".equals(request.getParameter("title"))) { %>
         Visitors: ${applicationScope.visitorCount}
         <% } %>
     </span>
