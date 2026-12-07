@@ -6,6 +6,8 @@
 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%
+    response.setHeader("Cache-Control", "no-store");
+    
     String role = (String) session.getAttribute("role");
     if ("student".equals(role)) {
         response.sendRedirect(request.getContextPath() + "/student/welcome.jsp");
@@ -33,6 +35,12 @@
         <title>Login</title>
         <link rel="stylesheet" href="${pageContext.request.contextPath}/css/styles.css">
     </head>
+    <script>
+        window.addEventListener("pageshow", function (e) 
+        { 
+            if (e.persisted) location.reload(); 
+        });
+    </script>
     <body class="login-page">
         <jsp:include page="/WEB-INF/header.jsp">
             <jsp:param name="title" value="LOG IN"/>
